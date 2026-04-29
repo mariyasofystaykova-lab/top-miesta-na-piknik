@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Miesta na Piknik na Slovensku</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Open+Sans:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-dark: #1e3d1f;
+    --green-mid: #3a7d44;
+    --green-light: #74c476;
+    --green-pale: #c8e6c9;
+    --gold: #e8a020;
+    --gold-light: #ffd54f;
+    --amber: #f57c00;
+    --cream: #fffdf4;
+    --brown: #5d4037;
+    --sky: #1565c0;
+    --sky-light: #64b5f6;
+    --red-dark: #b71c1c;
+    --text-dark: #1a1a1a;
+    --text-mid: #3d3d3d;
+  }
+
+  body {
+    font-family: 'Open Sans', Georgia, sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    font-size: 11pt;
+    line-height: 1.75;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(160deg, #0d2b0d 0%, #1e3d1f 35%, #3a7d44 70%, #74c476 100%);
+    padding: 70px 50px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(116,196,118,0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 25%, rgba(232,160,32,0.15) 0%, transparent 45%);
+  }
+  .cover-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #3d2000;
+    font-weight: 700; font-size: 10pt; letter-spacing: 2px;
+    text-transform: uppercase; padding: 8px 24px; border-radius: 30px;
+    margin-bottom: 36px; position: relative; z-index: 1;
+    box-shadow: 0 4px 20px rgba(232,160,32,0.4);
+  }
+  .cover-scene {
+    position: relative; z-index: 1; margin-bottom: 32px;
+  }
+  .cover-svg { width: 420px; max-width: 90%; filter: drop-shadow(0 12px 32px rgba(0,0,0,0.5)); }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 58pt; font-weight: 900; color: #fff;
+    line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    position: relative; z-index: 1;
+  }
+  .cover-sub {
+    display: block; font-size: 24pt; font-weight: 400;
+    color: var(--green-pale); letter-spacing: 6px; margin-top: 8px;
+  }
+  .cover-divider {
+    width: 100px; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto; position: relative; z-index: 1;
+  }
+  .cover-tagline {
+    font-size: 13pt; color: rgba(255,255,255,0.88); font-weight: 300;
+    letter-spacing: .5px; position: relative; z-index: 1;
+    max-width: 520px; margin: 0 auto 32px;
+  }
+  .cover-pills {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .cover-pill {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28);
+    color: #fff; padding: 7px 18px; border-radius: 20px;
+    font-size: 9.5pt; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .cover-footer {
+    position: relative; z-index: 1; margin-top: 40px;
+    color: rgba(255,255,255,0.45); font-size: 8pt; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* SECTION SEPARATOR */
+  .sep {
+    display: flex; align-items: center; gap: 14px;
+    padding: 36px 60px 0; max-width: 800px; margin: 0 auto;
+  }
+  .sep::before, .sep::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green-pale), transparent);
+  }
+  .sep-icon { font-size: 20pt; }
+
+  /* TOC */
+  .toc { padding: 60px 70px; }
+  .toc-head { text-align: center; margin-bottom: 44px; }
+  .toc-head h2 { font-family: 'Playfair Display', serif; font-size: 26pt; color: var(--green-dark); }
+  .toc-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px dashed rgba(0,0,0,0.1);
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-ico { font-size: 20pt; flex-shrink: 0; line-height: 1.3; }
+  .toc-ch { font-size: 7.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green-mid); }
+  .toc-ttl { font-family: 'Playfair Display', serif; font-size: 14pt; font-weight: 700; color: var(--text-dark); }
+  .toc-dsc { font-size: 9pt; color: #777; margin-top: 2px; }
+
+  /* CHAPTER BANNER */
+  .banner {
+    padding: 52px 70px; color: white;
+  }
+  .banner-green  { background: linear-gradient(135deg, #0d2b0d 0%, #1e3d1f 55%, #3a7d44 100%); }
+  .banner-blue   { background: linear-gradient(135deg, #0a1929 0%, #1565c0 60%, #42a5f5 100%); }
+  .banner-amber  { background: linear-gradient(135deg, #3d1f00 0%, #bf6000 60%, #f57c00 100%); }
+  .banner-brown  { background: linear-gradient(135deg, #2d1b0e 0%, #5d4037 60%, #8d6e63 100%); }
+  .banner-purple { background: linear-gradient(135deg, #1a0d30 0%, #4a148c 60%, #8e24aa 100%); }
+  .banner-inner { max-width: 720px; margin: 0 auto; }
+  .ch-label { font-size: 8pt; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 10px; display: block; }
+  .ch-title { font-family: 'Playfair Display', serif; font-size: 34pt; font-weight: 900; line-height: 1.1; margin-bottom: 18px; }
+  .ch-intro { font-size: 12pt; line-height: 1.8; color: rgba(255,255,255,0.88); border-left: 4px solid rgba(255,255,255,0.4); padding-left: 18px; font-style: italic; }
+
+  /* CONTENT */
+  .content { padding: 40px 70px; max-width: 860px; margin: 0 auto; }
+
+  .body-text { font-size: 10.5pt; line-height: 1.85; color: var(--text-mid); margin-bottom: 16px; }
+
+  /* SPOT CARD */
+  .spot-card {
+    background: white; border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+    margin-bottom: 36px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .spot-header {
+    padding: 22px 28px 16px; display: flex; align-items: flex-start; gap: 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .spot-ico { font-size: 38pt; flex-shrink: 0; line-height: 1; }
+  .spot-head-text { flex: 1; }
+  .spot-name { font-family: 'Playfair Display', serif; font-size: 18pt; font-weight: 700; color: var(--green-dark); line-height: 1.2; margin-bottom: 3px; }
+  .spot-loc { font-size: 9pt; color: #666; }
+  .spot-loc::before { content: '📍 '; }
+  .stars { color: var(--gold); font-size: 13pt; margin-top: 4px; }
+
+  .spot-body { padding: 20px 28px; }
+  .spot-desc { font-size: 10.5pt; line-height: 1.8; color: var(--text-mid); margin-bottom: 16px; }
+
+  /* HOW TO GET THERE */
+  .how-box {
+    background: #f0f7f0; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;
+  }
+  .how-title { font-weight: 700; font-size: 10pt; color: var(--green-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .how-row { display: flex; gap: 10px; margin-bottom: 7px; font-size: 10pt; line-height: 1.6; }
+  .how-row:last-child { margin-bottom: 0; }
+  .how-label { font-weight: 700; min-width: 28px; flex-shrink: 0; }
+
+  /* STATS STRIP */
+  .stats-strip {
+    display: flex; gap: 0; margin-top: 14px;
+    border: 1px solid rgba(0,0,0,0.09); border-radius: 10px; overflow: hidden;
+  }
+  .stat { flex: 1; text-align: center; padding: 10px 8px; background: #fafafa; border-right: 1px solid rgba(0,0,0,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat-l { font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: #999; display: block; margin-bottom: 3px; }
+  .stat-v { font-size: 10.5pt; font-weight: 700; color: var(--green-dark); }
+
+  /* SEASONS */
+  .seasons { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+  .s { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 8pt; font-weight: 600; }
+  .s-spring { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .s-summer { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
+  .s-autumn { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+  .s-winter { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+
+  /* TIP BOX */
+  .tip { background: #fff8e1; border-left: 4px solid var(--gold); border-radius: 10px; padding: 14px 18px; margin-top: 14px; font-size: 10pt; line-height: 1.7; color: #5d4000; }
+  .tip strong { color: #3d2800; }
+
+  /* INFO BOX */
+  .info { border-radius: 12px; padding: 18px 22px; margin: 22px 0; display: flex; gap: 14px; align-items: flex-start; }
+  .info-green { background: #e8f5ee; border-left: 4px solid var(--green-mid); }
+  .info-blue  { background: #e3f2fd; border-left: 4px solid var(--sky); }
+  .info-gold  { background: #fff8e1; border-left: 4px solid var(--gold); }
+  .info-red   { background: #fdecea; border-left: 4px solid var(--red-dark); }
+  .info-ico { font-size: 22pt; flex-shrink: 0; line-height: 1.2; }
+  .info-body h4 { font-weight: 700; font-size: 10.5pt; margin-bottom: 5px; }
+  .info-body p  { font-size: 10pt; color: var(--text-mid); line-height: 1.7; }
+
+  /* TABLE */
+  .dtable { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 10pt; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .dtable thead tr { background: var(--green-dark); color: white; }
+  .dtable th { padding: 12px 15px; text-align: left; font-size: 8.5pt; letter-spacing: 1px; text-transform: uppercase; }
+  .dtable tbody tr:nth-child(even) { background: #f7fbf7; }
+  .dtable tbody tr:nth-child(odd)  { background: white; }
+  .dtable td { padding: 11px 15px; border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .dtable tbody tr:last-child td { border-bottom: none; }
+
+  /* CHECKLIST */
+  .cklist { list-style: none; margin: 14px 0; }
+  .cklist li { padding: 7px 0 7px 34px; position: relative; font-size: 10.5pt; border-bottom: 1px solid rgba(0,0,0,0.06); line-height: 1.6; }
+  .cklist li:last-child { border-bottom: none; }
+  .cklist li::before { content: '✓'; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; background: var(--green-mid); color: white; border-radius: 50%; font-size: 9.5pt; text-align: center; line-height: 22px; font-weight: 700; }
+
+  /* PULL QUOTE */
+  .pquote { font-family: 'Playfair Display', serif; font-size: 17pt; font-style: italic; text-align: center; color: var(--green-dark); padding: 36px 48px; position: relative; margin: 28px 0; }
+  .pquote::before { content: '\201E'; font-size: 72pt; color: var(--green-pale); position: absolute; top: -8px; left: 16px; line-height: 1; font-family: Georgia, serif; }
+
+  /* SECTION H3 */
+  h3.sh { font-family: 'Playfair Display', serif; font-size: 15pt; color: var(--green-dark); margin: 28px 0 12px; }
+
+  /* REGION GRID */
+  .rgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 20px 0; }
+  .ritem { background: white; border-radius: 10px; padding: 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 3px solid var(--green-mid); }
+  .ritem .ri { font-size: 22pt; display: block; margin-bottom: 5px; }
+  .ritem .rn { font-weight: 700; font-size: 10pt; color: var(--green-dark); }
+  .ritem .rs { font-size: 8.5pt; color: #666; margin-top: 2px; }
+
+  /* TWO COL */
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 18px 0; }
+
+  /* CLOSING */
+  .closing {
+    background: linear-gradient(160deg, #0d2b0d 0%, #1e3d1f 50%, #3a7d44 100%);
+    padding: 80px 70px; text-align: center; color: white;
+  }
+  .closing-ico { font-size: 56pt; margin-bottom: 28px; display: block; }
+  .closing-ttl { font-family: 'Playfair Display', serif; font-size: 28pt; font-weight: 700; margin-bottom: 18px; line-height: 1.3; }
+  .closing-txt { font-size: 13pt; line-height: 1.9; color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 36px; }
+  .closing-qt { font-family: 'Playfair Display', serif; font-size: 15pt; font-style: italic; color: var(--green-pale); border: 1px solid rgba(255,255,255,0.2); padding: 22px 30px; border-radius: 12px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+  /* PDF BUTTON */
+  .pdf-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    background: linear-gradient(135deg, #1e3d1f, #3a7d44);
+    color: white; border: none; border-radius: 50px;
+    padding: 14px 26px; font-family: 'Open Sans', sans-serif;
+    font-size: 12pt; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    display: flex; align-items: center; gap: 9px;
+    text-decoration: none; transition: transform .15s, box-shadow .15s;
+  }
+  .pdf-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,0.45); }
+
+  @media print {
+    @page { margin: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; max-width: none; }
+    .pdf-btn { display: none !important; }
+    .sep { display: none; }
+    * { page-break-before: auto !important; break-before: auto !important; page-break-after: auto !important; break-after: auto !important; }
+    .spot-card, .info, .tip, .dtable, .how-box { page-break-inside: avoid; break-inside: avoid; }
+    .banner { margin-top: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">🎁 Bonus 2 — PDF Sprievodca</div>
+  <div class="cover-scene">
+    <svg class="cover-svg" viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ea8de" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#74c476" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#66bb6a"/>
+          <stop offset="100%" stop-color="#388e3c"/>
+        </linearGradient>
+        <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e8f4f8"/>
+          <stop offset="35%" stop-color="#81c4e0"/>
+          <stop offset="100%" stop-color="#3a7d44"/>
+        </linearGradient>
+      </defs>
+      <rect width="440" height="210" fill="url(#sky2)" rx="14"/>
+      <!-- Sun -->
+      <circle cx="370" cy="38" r="22" fill="#ffd54f" opacity="0.9"/>
+      <circle cx="370" cy="38" r="30" fill="#ffd54f" opacity="0.25"/>
+      <!-- Clouds -->
+      <ellipse cx="80" cy="30" rx="40" ry="14" fill="white" opacity="0.75"/>
+      <ellipse cx="110" cy="22" rx="30" ry="12" fill="white" opacity="0.75"/>
+      <ellipse cx="260" cy="40" rx="35" ry="12" fill="white" opacity="0.65"/>
+      <!-- Mountains back -->
+      <polygon points="0,130 90,40 180,130" fill="#5ba07a" opacity="0.6"/>
+      <polygon points="260,130 360,30 440,110 440,130" fill="#5ba07a" opacity="0.55"/>
+      <!-- Mountain center (snow) -->
+      <polygon points="130,155 220,25 310,155" fill="url(#mtn)"/>
+      <polygon points="204,60 220,25 236,60 228,65 220,48 212,65" fill="white" opacity="0.9"/>
+      <!-- Green hill / meadow -->
+      <path d="M0,155 Q110,130 220,155 Q330,130 440,155 L440,210 L0,210 Z" fill="url(#grass)"/>
+      <!-- Lake / river -->
+      <ellipse cx="80" cy="180" rx="65" ry="20" fill="#4ea8de" opacity="0.7"/>
+      <line x1="40" y1="178" x2="120" y2="178" stroke="white" stroke-width="1" opacity="0.5"/>
+      <!-- Picnic blanket -->
+      <rect x="200" y="162" width="80" height="46" fill="#e53935" rx="4" opacity="0.9"/>
+      <rect x="200" y="162" width="80" height="46" fill="none" stroke="white" stroke-width="2" stroke-dasharray="8,6" rx="4"/>
+      <!-- Basket -->
+      <ellipse cx="235" cy="163" rx="18" ry="10" fill="#8d6e63"/>
+      <rect x="217" y="157" width="36" height="14" fill="#a1887f" rx="4"/>
+      <path d="M225,157 Q235,148 245,157" stroke="#5d4037" stroke-width="2.5" fill="none"/>
+      <!-- Food items -->
+      <circle cx="262" cy="170" r="8" fill="#ef5350"/>
+      <circle cx="275" cy="174" r="6" fill="#ffa726"/>
+      <circle cx="256" cy="178" r="5" fill="#a5d6a7"/>
+      <!-- Wine glass -->
+      <rect x="283" y="162" width="4" height="16" fill="#b0bec5"/>
+      <polygon points="279,162 291,162 287,172 283,172" fill="#81d4fa" opacity="0.8"/>
+      <!-- Trees -->
+      <polygon points="350,155 358,130 366,155" fill="#2e7d32"/>
+      <polygon points="352,148 358,120 364,148" fill="#388e3c"/>
+      <polygon points="390,157 400,128 410,157" fill="#2e7d32"/>
+      <polygon points="392,150 400,118 408,150" fill="#43a047"/>
+      <!-- Flowers -->
+      <circle cx="160" cy="158" r="4" fill="#fff176"/>
+      <circle cx="170" cy="163" r="3" fill="#f48fb1"/>
+      <circle cx="145" cy="165" r="3.5" fill="#80cbc4"/>
+      <circle cx="185" cy="160" r="3" fill="#fff176"/>
+      <!-- Birds -->
+      <path d="M100,55 Q104,51 108,55" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M115,48 Q119,44 123,48" stroke="white" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <div class="cover-title">
+    TOP MIESTA
+    <span class="cover-sub">NA PIKNIK</span>
+  </div>
+  <div class="cover-divider"></div>
+  <p class="cover-tagline">Objav si najkrajšie miesta na dokonalý piknik — s rodinou, priateľmi alebo len tak pre seba</p>
+  <div class="cover-pills">
+    <span class="cover-pill">⛰️ Hory</span>
+    <span class="cover-pill">💧 Jazerá</span>
+    <span class="cover-pill">🏰 Hrady</span>
+    <span class="cover-pill">🌿 Príroda</span>
+    <span class="cover-pill">🏙️ Pri mestách</span>
+  </div>
+  <div class="cover-footer">20 overených miest · Ako sa dostať · Praktické tipy · 2025</div>
+</div>
+
+<div class="sep"><span class="sep-icon">🌿</span></div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-head">
+    <div class="ch-label" style="color:var(--green-mid);">Obsah</div>
+    <h2>Čo nájdeš v tejto knihe</h2>
+    <div style="width:80px;height:3px;background:linear-gradient(90deg,transparent,var(--green-mid),transparent);margin:16px auto 0;"></div>
+  </div>
+  <div class="toc-item"><div class="toc-ico">📖</div><div><div class="toc-ch">Úvod</div><div class="toc-ttl">Umenie pikniku na Slovensku</div><div class="toc-dsc">Prečo je piknik viac než len jedlo vonku</div></div></div>
+  <div class="toc-item"><div class="toc-ico">⛰️</div><div><div class="toc-ch">Kapitola 1</div><div class="toc-ttl">Tatry a hory — 4 miesta</div><div class="toc-dsc">Štrbské pleso, Ždiar, Demänovská dolina, Vrátna dolina</div></div></div>
+  <div class="toc-item"><div class="toc-ico">💧</div><div><div class="toc-ch">Kapitola 2</div><div class="toc-ttl">Jazerá a rieky — 4 miesta</div><div class="toc-dsc">Liptovská Mara, Oravská priehrada, Zemplínska Šírava, Slnečné jazerá Senec</div></div></div>
+  <div class="toc-item"><div class="toc-ico">🏰</div><div><div class="toc-ch">Kapitola 3</div><div class="toc-ttl">Hrady a zámky — 4 miesta</div><div class="toc-dsc">Devín, Červený kameň, Oravský hrad, Bojnice</div></div></div>
+  <div class="toc-item"><div class="toc-ico">🌿</div><div><div class="toc-ch">Kapitola 4</div><div class="toc-ttl">Parky a príroda — 4 miesta</div><div class="toc-dsc">Súľovské skaly, Čičmany, Banská Štiavnica, Piešťany</div></div></div>
+  <div class="toc-item"><div class="toc-ico">🏙️</div><div><div class="toc-ch">Kapitola 5</div><div class="toc-ttl">Blízko veľkých miest — 4 miesta</div><div class="toc-dsc">Železná studnička BA, Zlaté Piesky BA, Anička KE, Špania Dolina BB</div></div></div>
+  <div class="toc-item"><div class="toc-ico">🎒</div><div><div class="toc-ch">Kapitola 6</div><div class="toc-ttl">Praktický sprievodca piknikáša</div><div class="toc-dsc">Čo zbaliť, pravidlá, najlepšie jedlá, bezpečnosť</div></div></div>
+
+  <div class="info info-green" style="margin-top:36px;">
+    <div class="info-ico">💡</div>
+    <div class="info-body">
+      <h4>Ako čítať túto knihu</h4>
+      <p>Každé miesto má kartičku s popisom, návodom ako sa dostať (autom aj MHD), časom cesty, parkovacími možnosťami a praktickými tipmi. Všetky informácie sú overené a aktuálne k roku 2025. Stačí si vybrať a vyraziť!</p>
+    </div>
+  </div>
+</div>
+
+<div class="sep"><span class="sep-icon">☀️</span></div>
+
+<!-- ÚVOD -->
+<div class="banner banner-green">
+  <div class="banner-inner">
+    <span class="ch-label">Úvod</span>
+    <h1 class="ch-title">Umenie pikniku<br>na Slovensku</h1>
+    <p class="ch-intro">Slovensko je krajina stvorená na piknik. Stovky dolín, jazier, hradov a lúk čakajú len na to, aby si rozložil deku a na chvíľu zastavil čas.</p>
+  </div>
+</div>
+<div class="content">
+  <p class="body-text">Piknik nie je len jedlo vonku. Je to rituál pomalosti v rýchlom svete. Je to moment, keď sa rodina stretne nie pri stole, ale pod holým nebom — kde deti môžu bežať, dospelí sa môžu nadýchnuť a všetci si môžu dovoliť byť jednoducho prítomní.</p>
+  <p class="body-text">Slovensko k pikniku priamo vyzýva. Viac ako polovica krajiny je pokrytá lesom. Desiatky prírodných jazier, stovky kilometrov riek, hrady na skalách, romantické údolia — a navyše krajina, kde od centra Bratislavy do divokej prírody nie je nikdy ďaleko.</p>
+  <div class="pquote">Najlepšie jedlo je to, ktoré si pochutnáš vonku, s výhľadom, ktorý nemá cenu.</div>
+  <h3 class="sh">Zlaté pravidlá piknikáša</h3>
+  <div class="twocol">
+    <div>
+      <ul class="cklist">
+        <li>Vždy si odnes všetok odpad so sebou</li>
+        <li>V národných parkoch táb len na vyhradených miestach</li>
+        <li>Rešpektuj súkromné pozemky a ploty</li>
+        <li>Oheň zakladaj len tam, kde je to povolené</li>
+        <li>Hluk obmedzuj — príroda patrí aj zvieratám</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="cklist">
+        <li>Skontroluj predpoveď počasia pred výjazdom</li>
+        <li>Vezmi si viac vody, než si myslíš, že potrebuješ</li>
+        <li>Psa maj vždy na vôdzke v chránených územiach</li>
+        <li>Informuj niekoho o plánovanej trase</li>
+        <li>Mobilné nabíjačky sú tvoji priatelia</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sep"><span class="sep-icon">⛰️</span></div>
+
+<!-- KAP 1: HORY -->
+<div class="banner banner-green">
+  <div class="banner-inner">
+    <span class="ch-label">Kapitola 1</span>
+    <h1 class="ch-title">⛰️ Tatry a hory<br>Piknik s výhľadom na štíty</h1>
+    <p class="ch-intro">Kde inde si pochutnáš na sendviči lepšie než s panorámou Tatier pred tebou? Horské piknikové miesta sú pre tých, čo chcú k jedlu aj zážitok.</p>
+  </div>
+</div>
+<div class="content">
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏔️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Štrbské pleso — brehy jazera</div>
+        <div class="spot-loc">Vysoké Tatry, okres Poprad · 1355 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Ikonické tatranské pleso s panoramatiickým výhľadom na Vysoké Tatry je jedným z najkrajších piknikových miest v celej strednej Európe. Okolo jazera vedie nenáročný asfaltový chodník (okruh ~4 km), z ktorého sú dostupné lavičky a travnaté plochy priamo pri brehu. Ráno, keď sa vrcholy Tatier odrážajú v zrkadlovej hladine, je tento pohľad nezabudnuteľný.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Popradu ~25 km, cca 30 min (cesta č. 537). Z Bratislavy ~330 km, cca 3 h 15 min po D1.</span></div>
+        <div class="how-row"><span class="how-label">🚂</span><span><strong>Vlakom / TEŽ:</strong> z Popradu-Tatry vlakom Tatranská elektrická železnica (TEŽ) priamo na stanicu Štrbské pleso. Spoje každú hodinu.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkovisko pri vstupe do obce (~5 €/deň). V sezóne odporúčame príchod pred 9:00.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">330 km</span></div>
+        <div class="stat"><span class="stat-l">Čas cesty</span><span class="stat-v">~3 h 15 min</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Lavičky</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Vhodné pre</span><span class="stat-v">Rodiny, páry</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Najkrajší pohľad je z južného brehu jazera smerom na Solisko. Príď pred 8:00 ráno — máš pleso takmer len pre seba a svetlo na fotografovanie je dokonalé.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏡</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Ždiar — belianske lúky</div>
+        <div class="spot-loc">Belianske Tatry, okres Kežmarok · 890 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Ždiar je typická goralská dedina pod Belianskymi Tatrami s nádhernými rozľahlými lúkami. Piknik tu má špeciálnu atmosféru — sedíš na kvetnatej lúke, chrbtom k dreveným ľudovým domom ozdobeným tradičnými maľbami a pred tebou sa týčia vápencové vrcholy Belianskych Tatier. Miestni remeselníci predávajú syrky, bryndzu a ručne vyrábané suveníry.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Popradu ~35 km, cca 40 min (cez Kežmarok). Z Bratislavy ~350 km, cca 3 h 30 min.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Kežmarku pravidelné autobusové spoje do Ždiaru (cca 30 min). Z Popradu prestup v Kežmarku.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné parkovanie pozdĺž hlavnej cesty v obci, aj pri informačnom centre.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">350 km</span></div>
+        <div class="stat"><span class="stat-l">Čas cesty</span><span class="stat-v">~3 h 30 min</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ V obci</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Vhodné pre</span><span class="stat-v">Rodiny</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Navštív miestne Múzeum oravskej dediny a zakúp si čerstvú bryndzu priamo od gazdov. Je to piknikový zážitok, ktorý inde nezažiješ.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🌊</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Demänovská dolina — pri rieke</div>
+        <div class="spot-loc">Liptov, okres Liptovský Mikuláš · 750–900 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Demänovská dolina je dlhé malebné údolie so zurčiacim potočkom Demänovka, ktoré vedie k slávnej Jaskyni slobody a lyžiarskemu stredisku Jasná. Pozdĺž rieky sú roztrúsené travnaté plôšky ideálne na piknik — v tieni stromov, pri zvuku tečúcej vody. Okolitý les je plný vôní a vtáčieho spevu.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Liptovského Mikuláša ~12 km, cca 18 min (cesta č. 584). Z Bratislavy ~215 km, cca 2 h.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Liptovského Mikuláša pravidelné autobusy do Demänovskej Doliny (Jaskyňa slobody zastávka), spoje niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkovisko pri vstupe do jaskyne (~4 €). Ďalej v doline ďalšie parkoviská.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">215 km</span></div>
+        <div class="stat"><span class="stat-l">Čas cesty</span><span class="stat-v">~2 hod</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Pri jaskynni</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo (lúky)</span></div>
+        <div class="stat"><span class="stat-l">Tip</span><span class="stat-v">+ Jaskyňa</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Kombinuj piknik s prehliadkou Jaskyne slobody (vstupné ~9 €/osoba). Jaskyňa má celoročne 9 °C — vezmi si teplú vrstvičku!</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🌲</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Vrátna dolina — lúky pod Rozsutcom</div>
+        <div class="spot-loc">Malá Fatra, okres Žilina · 600–900 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Vrátna dolina v Malej Fatre patrí k absolútne najkrajším dolinám Slovenska. Vstupná brána — Tiesňavy, kde cesta prechádza priamo skalami — je sama osebe zážitkom. Vnútri doliny sa rozkladajú nádherné lúky s výhľadom na dramatické skalné steny Rozsutca a Veľkého Kriváňa. Atmosféra je tu magická v každom ročnom období.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Žiliny ~30 km, cca 40 min (cez Terchová). Z Bratislavy ~220 km, cca 2 h 15 min po D1.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Žiliny autobus do Terchovej (30 min), potom miestny autobus do Vrátnej (20 min). Spoje v lete každé 2 hod.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné aj platené parkoviská v doline. V letnej sezóne odporúčame príchod pred 9:00.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">220 km</span></div>
+        <div class="stat"><span class="stat-l">Čas cesty</span><span class="stat-v">~2 h 15 min</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Reštaurácia</span><span class="stat-v">✅ V doline</span></div>
+        <div class="stat"><span class="stat-l">Vhodné pre</span><span class="stat-v">Všetci</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Lanovkou na Snilovské sedlo (1524 m) za 15 min výjdeš nad oblaky. Z vrcholu Chlebu (1647 m) vidíš štyri pohoria — Tatry, Fatry, Beskydy aj Nízke Tatry.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span><span class="s s-winter">❄️ Zima (lyže)</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"><span class="sep-icon">💧</span></div>
+
+<!-- KAP 2: JAZERÁ -->
+<div class="banner banner-blue">
+  <div class="banner-inner">
+    <span class="ch-label">Kapitola 2</span>
+    <h1 class="ch-title">💧 Jazerá a rieky<br>Piknik pri vode</h1>
+    <p class="ch-intro">Zvuk tečúcej vody, trblietanie hladiny, vôňa rybníka — piknik pri vode má úplne inú energiu. Pokojnú, hlbokú, regeneračnú.</p>
+  </div>
+</div>
+<div class="content">
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">⛵</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Liptovská Mara — brehy priehrady</div>
+        <div class="spot-loc">Liptov, okres Liptovský Mikuláš · 566 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Najväčšia vodná nádrž na Slovensku (2 718 ha) je v lete skutočným rajom pre piknikárov. Brehy priehrady sú lemované trávnatými plochami s výhľadom na Nízke Tatry. Na viacerých miestach nájdeš piesočnaté pláže, lavičky a prístrešky. Okolo celej nádrže vedie obľúbená cyklotiristická trasa (okruh ~45 km) — ideálna kombinácia pohybu a pikniku.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Liptovského Mikuláša ~8 km, cca 12 min (smer Liptovský Trnovec). Z Bratislavy ~218 km, cca 2 h.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Liptovského Mikuláša autobusy smer Liptovský Trnovec / Bobrovník. Spoje niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné pri brehoch v obciach Liptovský Trnovec, Bobrovník, Liptovská Kokava. V lete obsadené — prídi skoro!</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">218 km</span></div>
+        <div class="stat"><span class="stat-l">Čas cesty</span><span class="stat-v">~2 hod</span></div>
+        <div class="stat"><span class="stat-l">Plávanie</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Cyklotrasa</span><span class="stat-v">✅ 45 km</span></div>
+        <div class="stat"><span class="stat-l">Vhodné pre</span><span class="stat-v">Rodiny</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Najkrajší pohľad na Liptovskú Maru s panorámou Tatier v pozadí je z vyhliadky nad Liptovským Trnovcom. Stojí za 10-minútovú prechádzku od parkoviska.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto (hlavná sez.)</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏞️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Oravská priehrada — Slanická Osada</div>
+        <div class="spot-loc">Orava, okres Námestovo · 603 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Oravská priehrada je jednou z najkrajších vodných nádrží Slovenska — obklopená kopcami a lesmi, s výhľadom na Oravskú Maguru. Slanická Osada je piesočnatá pláž s upravenými plochami na piknik, plávanie a rekreáciu. Na ostrove uprostred nádrže stojí historický kostol — pozostatok zatopenej dediny Slanica.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Námestova ~15 km, cca 20 min. Z Žiliny ~75 km, cca 1 h. Z Bratislavy ~270 km, cca 2 h 45 min.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Námestova autobus smer Slanická Osada. Spoje niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkovisko pri pláži (cca 4–6 €/deň). Na ostrov (Slanický ostrov umenia) premávajú lode.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">270 km</span></div>
+        <div class="stat"><span class="stat-l">Čas cesty</span><span class="stat-v">~2 h 45 min</span></div>
+        <div class="stat"><span class="stat-l">Pláž</span><span class="stat-v">✅ Piesočnatá</span></div>
+        <div class="stat"><span class="stat-l">Loďky</span><span class="stat-v">✅ Na prenájom</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Sadni na loďku na ostrov Slanica (5 min) — tam nájdeš malú galériu ľudového umenia v historickom kostole a nádherný výhľad na celú priehradu.</div>
+      <div class="seasons"><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň (farby)</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🌊</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Zemplínska Šírava</div>
+        <div class="spot-loc">Zemplín, okres Michalovce · 103 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Zemplínska Šírava je najväčšia rekreačná vodná nádrž na Slovensku — 33 km² vodnej plochy so 4 rekreačnými zónami (Hôrka, Medvedia hora, Kamenec, Biela hora). Piesočnaté pláže, drevené prístrešky na piknik, vodné atrakcie a teplá voda (v lete až 24–26 °C) robia z tohto miesta ideálnu destináciu pre celú rodinu.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Michaloviec ~15 km, cca 20 min. Z Košíc ~90 km, cca 1 h. Z Bratislavy ~465 km, cca 4 h 30 min po D1.</span></div>
+        <div class="how-row"><span class="how-label">🚂</span><span><strong>Vlakom + autobus:</strong> z Košíc vlak do Michaloviec (1 h), potom autobus do Hôrky (20 min).</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> rozsiahle parkoviská pri každej rekreačnej zóne. V lete platené (~4 €/deň).</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Košíc</span><span class="stat-v">90 km / 1 h</span></div>
+        <div class="stat"><span class="stat-l">Pláž</span><span class="stat-v">✅ Piesočnatá</span></div>
+        <div class="stat"><span class="stat-l">Teplota vody</span><span class="stat-v">až 26 °C</span></div>
+        <div class="stat"><span class="stat-l">WC + sprchy</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">~3 €/os</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Zóna Hôrka je najpopulárnejšia. Pre pokoj a menej ľudí choď do zóny Biela hora na druhej strane priehrady — rovnaká krása, polovica davov.</div>
+      <div class="seasons"><span class="s s-summer">☀️ Leto (ideálne)</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏖️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Slnečné jazerá — Senec</div>
+        <div class="spot-loc">Senec, Bratislavský kraj · 126 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Slnečné jazerá v Senci sú bez preháňania najobľúbenejším letným rekreačným miestom v okolí Bratislavy. Sústava 11 jazier so štrkovými a piesočnatými plážami, upravenými trávnatými plochami a množstvom reštaurácií priťahuje v lete státisíce návštevníkov. Pre piknik sú ideálne zatrávnené plochy medzi jazerami, kde je dostatok tieňa pod stromami.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Bratislavy ~28 km, cca 30 min (po D1 smer Trnava, výjazd Senec).</span></div>
+        <div class="how-row"><span class="how-label">🚂</span><span><strong>Vlakom:</strong> z bratislavskej Hlavnej stanice vlak do Senca (30 min), potom pešo ~15 min alebo taxi.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Bratislavy (Autobusová stanica Mlynské nivy) autobus do Senca, niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> rozsiahle platené parkoviská (~6 €/deň). V špičkovú sezónu obsadené — prídi skoro ráno.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">28 km / 30 min</span></div>
+        <div class="stat"><span class="stat-l">WC + sprchy</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Reštaurácie</span><span class="stat-v">✅ Mnoho</span></div>
+        <div class="stat"><span class="stat-l">Plávanie</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">~5 €/os</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Choď cez týždeň a vyhnúť sa víkendovým davom. Brehy okolo menších jazier (napr. Malé jazero) sú tichšie a zelené — ideálne pre pokojný piknik.</div>
+      <div class="seasons"><span class="s s-summer">☀️ Leto</span><span class="s s-spring">🌱 Jar (kľud)</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"><span class="sep-icon">🏰</span></div>
+
+<!-- KAP 3: HRADY -->
+<div class="banner banner-amber">
+  <div class="banner-inner">
+    <span class="ch-label">Kapitola 3</span>
+    <h1 class="ch-title">🏰 Hrady a zámky<br>Piknik s históriou</h1>
+    <p class="ch-intro">Čo je krajšie než rozložiť deku v tieni stredovekého hradu a pochutnávať si na syre a víne s pohľadom na krajinu, ktorú strážili po stáročia?</p>
+  </div>
+</div>
+<div class="content">
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏯</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Devín — sútok Moravy a Dunaja</div>
+        <div class="spot-loc">Devín, Bratislava · 152 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Devínsky hrad na útese nad sútokm Moravy a Dunaja je jedným z najromantickejších miest Slovenska. Park a lúky pod hradom sú prístupné zadarmo a ponúkajú nádherné výhľady na rakúske brehy Dunaja i moraívu hladinu Moravy. Atmosféra je tu doslova historická — steny hradu pamätajú Veľkú Moravu aj habsburské časy.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z centra Bratislavy ~12 km, cca 20 min (cez Devínsku Novú Ves).</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> linka č. 29 z Nového Mosta (Bratislava) priamo do Devína — ~30 min. Spoje každých 30 min.</span></div>
+        <div class="how-row"><span class="how-label">🚲</span><span><strong>Na bicykli:</strong> cyklotiistická trasa pozdĺž Dunaja z Bratislavy (~15 km, 45 min). Jedna z najpopulárnejších trás v meste.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> obmedzené platené parkovisko v obci Devín. O víkendoch odporúčame MHD alebo bicykel.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od BA centra</span><span class="stat-v">12 km / 20 min</span></div>
+        <div class="stat"><span class="stat-l">MHD</span><span class="stat-v">Bus 29</span></div>
+        <div class="stat"><span class="stat-l">Vstup (park)</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Hrad (vstup)</span><span class="stat-v">~5 €</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ V obci</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Choď v máji alebo júni — okolie hradu je pokryté divými kvetmi a akáciami voňajú na celé kilometre. Západ slnka nad Dunajom odtiaľto je fotografická bomba.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar (najkrajšia)</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏰</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Červený Kameň — malokarpátske lesy</div>
+        <div class="spot-loc">Malé Karpaty, obec Častá, okres Pezinok · 280 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Hrad Červený Kameň leží v srdci Malých Karpát a okolitý les s lúkami poskytujú perfektné zázemie na piknik. Hradný park s anglickým záhradným prvkami a vzrastlými stromami je miestom, kde čas plynie inak. Celý areál je obklopený vinicami a lesom — piknik tu môžeš spojiť s degustáciou vína z okolitých pivníc v Modre či Pezinku.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Bratislavy ~35 km, cca 40 min (cez Pezinok, smer Modra, odbočka na Častú).</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Bratislavy (Most SNP) autobus do Modry (50 min), potom miestny spoj do Častej (15 min).</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné parkovisko pri hrade. Kapacita dostatočná aj v sezóne.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">35 km / 40 min</span></div>
+        <div class="stat"><span class="stat-l">Parkovanie</span><span class="stat-v">✅ Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Vstup (hrad)</span><span class="stat-v">~7 €</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Pri hrade</span></div>
+        <div class="stat"><span class="stat-l">Víno v okolí</span><span class="stat-v">✅ Modra</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Po piknikovaní sadni do auta a za 10 minút si v Modre — meste výborného bieleho vína (Veltlínske, Rizling). Mnoho pivníc ponúka degustácie bez rezervácie.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň (vino)</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🗺️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Oravský hrad — brehy Oravy</div>
+        <div class="spot-loc">Oravský Podzámok, okres Dolný Kubín · 420 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Oravský hrad je jedným z najfotografovanejších hradov v strednej Európe — a právom. Týči sa priamo zo skaly nad riekou Orava a pohľad naň z trávnatej plochy na brehoch rieky je skutočne impozantný. Piknik tu máš s výhľadom, ktorý si zamilujú všetci — od najmenších po seniorov.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Dolného Kubína ~20 km, cca 25 min. Z Žiliny ~70 km, cca 55 min. Z Bratislavy ~255 km, cca 2 h 40 min.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Dolného Kubína autobus do Oravského Podzámku (30 min). Z Žiliny s prestupom v Dolnom Kubíne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkovisko pri vstupe pod hradom (~3 €). Bezplatné parkovanie v obci (10 min pešo).</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">255 km / 2h40</span></div>
+        <div class="stat"><span class="stat-l">Vstup (hrad)</span><span class="stat-v">~10 €</span></div>
+        <div class="stat"><span class="stat-l">Rieka Orava</span><span class="stat-v">✅ Pri brehoch</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Pri hrade</span></div>
+        <div class="stat"><span class="stat-l">Vhodné pre</span><span class="stat-v">Všetci</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Najlepší výhľad na hrad (a najkrajší záber) máš z lávky cez rieku Oravu, cca 200 m od hradu smerom na Oravský Podzámok. Prídi za rána — hrad v hmle je magický.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🦚</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Bojnický zámok — hradný park</div>
+        <div class="spot-loc">Bojnice, okres Prievidza · 310 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Bojnický zámok — najromantickejší zámok Slovenska — má v okolí verejný park s trávnatými plochami a fontánami, kde si môžeš rozložiť deku s výhľadom priamo na gotické veže. Vedľa je najstaršia a najnavštevovanejšia ZOO na Slovensku. Celý areál je ideálny na celodenný výlet s piknikovou prestávkou uprostred.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Prievidze ~5 km, cca 10 min. Z Bratislavy ~160 km, cca 1 h 40 min po D1 a R2.</span></div>
+        <div class="how-row"><span class="how-label">🚂</span><span><strong>Vlakom:</strong> z Bratislavy (Hlavná stanica) vlak do Prievidze (2 h), potom miestny vlak/autobus do Bojníc (10 min).</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> rozsiahle bezplatné parkovisko v centre Bojníc, 5 min pešo od zámku.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">160 km / 1h40</span></div>
+        <div class="stat"><span class="stat-l">Park</span><span class="stat-v">✅ Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">ZOO vedľa</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Termálne kúpele</span><span class="stat-v">✅ V meste</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Kombinuj piknik so vstupom do ZOO (najkrajšia v SR) a návštevou geotermálneho kúpaliska vo Vadaši (15 min autom) — dokonalý celodenný program pre rodiny.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span><span class="s s-winter">❄️ Zima (festival)</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"><span class="sep-icon">🌿</span></div>
+
+<!-- KAP 4: PRÍRODA -->
+<div class="banner banner-brown">
+  <div class="banner-inner">
+    <span class="ch-label">Kapitola 4</span>
+    <h1 class="ch-title">🌿 Parky a príroda<br>Skryté perly Slovenska</h1>
+    <p class="ch-intro">Nie všetky najkrajšie miesta sú na mape prominentne označené. Niektoré treba hľadať — a práve tie sú najcennejšie.</p>
+  </div>
+</div>
+<div class="content">
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🪨</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Súľovské skaly</div>
+        <div class="spot-loc">Súľov, okres Bytča · 340–700 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Súľovské skaly sú prírodnou rezerváciou s dramatickými vápencovými bralami, úzkymi priesmykmi a zelenými lúkami medzi skalami. Miestna obec Súľov leží priamo pod stenami skalného labyrintu — idylická kulisa pre piknik. Zelené lúky pred vstupom do rezervácie sú ideálnym miestom na rozloženie deky, odkiaľ obdivuješ scenériu.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Bytče ~7 km, cca 12 min. Z Žiliny ~22 km, cca 28 min. Z Bratislavy ~198 km, cca 2 h.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Bytče autobus do Súľova, niekoľko spojov denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné parkovisko pri vstupe do dediny Súľov. Kapacita ~50 áut.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">198 km / 2 h</span></div>
+        <div class="stat"><span class="stat-l">Parkovanie</span><span class="stat-v">✅ Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Obtiažnosť</span><span class="stat-v">Ľahká–stredná</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">V obci</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Vyjdi na ruiny Súľovského hradu (30 min výstup) — pohľad odtiaľ na celú okolitú krajinu a skaly je úchvatný. Perfektné miesto na dezert po piknikovaní.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏘️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Čičmany — lúky pri UNESCO dedine</div>
+        <div class="spot-loc">Čičmany, okres Žilina · 600 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Čičmany sú unikátna ľudová architektúra — drevené domy s charakteristickými bielymi geometrickými vzormi, ktoré nemajú v Európe obdobu. Okolitá príroda — lúky, potôčik, les — tvorí dokonalú kulisu pre piknik s autentickou atmosférou tradičného Slovenska. Dedina leží v Rajeckej doline obklopenej kopcami, ticho, ďaleko od rušných trás.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Rajca ~22 km, cca 28 min. Z Žiliny ~45 km, cca 50 min. Z Bratislavy ~215 km, cca 2 h 15 min.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Žiliny autobus do Rajca (40 min), prestup na autobus do Čičmán (30 min). Spoje niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné parkovisko pri vstupe do dediny.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">215 km / 2h15</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Parkovanie</span><span class="stat-v">✅ Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Obchod</span><span class="stat-v">Malý v obci</span></div>
+        <div class="stat"><span class="stat-l">Fotogenickosť</span><span class="stat-v">⭐⭐⭐⭐⭐</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Nakúp v miestnom obchode tradičné bryndzové výrobky a ovčí syr — sú to suveníry, ktoré zješ ešte na pikniku. Kombinuj s návštevou miestneho skanzenu.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">⛏️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Banská Štiavnica — Kalvária a tajchy</div>
+        <div class="spot-loc">Banská Štiavnica, Banský Kraj · 560 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Banská Štiavnica je UNESCO svetové dedičstvo a jedno z najkrajších historických miest Slovenska. Okolo mesta sa nachádzajú tzv. tajchy — unikátne banské vodné nádrže. Kalvária nad mestom (kopec so 17 kaplnkami, 1744) ponúka nádherný výhľad na celé mesto a okolité lesy — ideálne miesto na piknik v históriou nasiaknutej atmosfére.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Bratislavy ~163 km, cca 1 h 40 min (po D1 a cez Zvolen). Z Zvolena ~35 km, cca 40 min.</span></div>
+        <div class="how-row"><span class="how-label">🚂</span><span><strong>Vlakom:</strong> z Bratislavy vlak do Zvolena (1 h 45 min), prestup na vlak do Banskej Štiavnice (45 min). Spoje niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkovisko v meste (2 €/hod). Bezplatné pri tajchoch na okraji mesta.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">163 km / 1h40</span></div>
+        <div class="stat"><span class="stat-l">UNESCO</span><span class="stat-v">✅ Mestská pamiatka</span></div>
+        <div class="stat"><span class="stat-l">Kalvária</span><span class="stat-v">Vstup zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Tajchy</span><span class="stat-v">Pr. zadarmo</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ V meste</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Prejdi sa k tajchu Vindšachtský rybník (10 min od centra) — tichá vodná plocha obklopená lesom, kde nikdy nie je veľa ľudí. Ideálne na pokojný piknik.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">💆</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Piešťany — Kúpeľný ostrov</div>
+        <div class="spot-loc">Piešťany, Trnavský kraj · 161 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Kúpeľný ostrov v Piešťanoch je ostrovom na rieke Váh s nádherným parkovým prostredím, fontánami, lavičkami a kvetinovými záhonmi. Celý ostrov je bezplatne prístupný a ponúka príjemnú prechádzku s možnosťou pikniku na trávnatých plochách. Atmosféra je elegantná a pokojná — typická pre renomované kúpeľné mesto.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Bratislavy ~82 km, cca 55 min (po D1 smer Trnava, potom na Piešťany).</span></div>
+        <div class="how-row"><span class="how-label">🚂</span><span><strong>Vlakom:</strong> z Bratislavy (Hlavná stanica) rýchlik do Piešťan ~50 min. Výborné spojenie, spoje každú hodinu.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkoviská v centre Piešťan (2–3 €/hod). Ostrov je 5 min pešo od parkoviska.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Bratislavy</span><span class="stat-v">82 km / 55 min</span></div>
+        <div class="stat"><span class="stat-l">Vlakom</span><span class="stat-v">50 min</span></div>
+        <div class="stat"><span class="stat-l">Vstup (ostrov)</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Kúpele vedľa</span><span class="stat-v">✅ Áno</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Kombinuj piknik s prechádzkou po kolonáde a kúpaním v termálnom bazéne kúpeľov (vonkajší bazén prístupný verejnosti). Piešťany sú ideálne na deňový výlet vlakom.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"><span class="sep-icon">🏙️</span></div>
+
+<!-- KAP 5: PRI MESTÁCH -->
+<div class="banner banner-purple">
+  <div class="banner-inner">
+    <span class="ch-label">Kapitola 5</span>
+    <h1 class="ch-title">🏙️ Blízko miest<br>Príroda do 30 minút</h1>
+    <p class="ch-intro">Nemáš celý deň? Aj z centra Bratislavy, Košíc či Banskej Bystrice si za polhodinu môžeš byť na perfektnom piknikovom mieste.</p>
+  </div>
+</div>
+<div class="content">
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🌳</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Železná studnička — Bratislava</div>
+        <div class="spot-loc">Mestský les, Bratislava · 320 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Železná studnička je srdcom bratislavského mestského lesa a absolútne najobľúbenejším oddychovým miestom Bratislavčanov. Malé jazierko, reštaurácia, upravené plochy s lavičkami a priamo okolo lesy s desiatkami turistických a cyklistických chodníkov. V lete tu nájdeš vždy živú, priateľskú atmosféru.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z centra Bratislavy ~9 km, cca 15 min (smer Lamač, potom Koliba).</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> linka č. 43 z Patrónky (prestupný uzol) priamo na Železnú studničku. Spoje každých 30 min.</span></div>
+        <div class="how-row"><span class="how-label">🚲</span><span><strong>Na bicykli:</strong> z centra ~45 min po cyklotrase cez Kolibu. Stúpanie, ale stojí to za to.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> platené parkovisko (2 €/hod). Cez víkendy veľmi obsadené — odporúčame MHD.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od BA centra</span><span class="stat-v">9 km / 15 min</span></div>
+        <div class="stat"><span class="stat-l">MHD</span><span class="stat-v">Bus 43</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Reštaurácia</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Pokračuj pešo alebo na bicykli ďalej hore lesom na Kamzík (odtiaľ je telekomunikačná veža s vyhliadkovou reštauráciou) — ďalších 40 min pokojnej prechádzky.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🏊</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Zlaté Piesky — Bratislava</div>
+        <div class="spot-loc">Ružinov, Bratislava · 132 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Zlaté Piesky je rekreačné jazero priamo v Bratislave — a to je jeho hlavná výhoda. Piesočnatá pláž, trávnaté plochy s palmami (áno, palmami!), plávanie, loďky na prenájom a množstvo reštaurácií a stánkov robia z tohto miesta bratislavské more. Piknik tu môžeš mať bez toho, aby si musel ísť za mesto.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚃</span><span><strong>Električkou:</strong> linka č. 2 alebo 4 z centra Bratislavy na zastávku Zlaté Piesky (25 min). Najpohodlnejšia možnosť.</span></div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z centra Bratislavy ~8 km, cca 15 min (smer D1, výjazd Zlaté Piesky).</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> rozsiahle platené parkovisko (~4 €/deň). V špičke obsadené do 10:00.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od BA centra</span><span class="stat-v">8 km / 15 min</span></div>
+        <div class="stat"><span class="stat-l">MHD</span><span class="stat-v">Tram 2/4</span></div>
+        <div class="stat"><span class="stat-l">Plávanie</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">~4 €/os</span></div>
+        <div class="stat"><span class="stat-l">WC + sprchy</span><span class="stat-v">✅ Áno</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Oblasť pri mole a loďkach je tichšia a zelenšia ako hlavná pláž. Nájdeš tam stromy a tieň — ideálne, ak nechceš horieť na slnku.</div>
+      <div class="seasons"><span class="s s-summer">☀️ Leto</span><span class="s s-spring">🌱 Jar (kvet)</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">🦆</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Jazero Anička — Košice</div>
+        <div class="spot-loc">Šaca, Košice · 205 m n. m.</div>
+        <div class="stars">★★★★☆</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Jazero Anička je najpopulárnejším oddychovým miestom v okolí Košíc. Piesočnatá pláž, trávnaté plochy, detské ihrisko, plávanie a cyklocesta okolo jazera — to všetko je dostupné priamo z mesta. Atmosféra je rodinná a priateľská, a v lete tu nájdeš stánky s občerstvením a zmrzlinou.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z centra Košíc autobus č. 23 alebo 25 smer Šaca — ~25 min. Spoje každých 15–20 min.</span></div>
+        <div class="how-row"><span class="how-label">🚲</span><span><strong>Na bicykli:</strong> z centra Košíc po cyklotrase pozdĺž Hornádu ~40 min (12 km). Pohodlná trasa.</span></div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z centra Košíc ~12 km, cca 18 min (smer Šaca).</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné parkovisko pri jazere.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od Košíc</span><span class="stat-v">12 km / 18 min</span></div>
+        <div class="stat"><span class="stat-l">Parkovanie</span><span class="stat-v">✅ Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Plávanie</span><span class="stat-v">✅ Áno</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">WC</span><span class="stat-v">✅ Áno</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Príď na bicykli po trase pozdĺž rieky Hornád — cesta sama je zážitok. Na jazere si požičaj šlapadlo a oboplávaj ho — deťom sa to páči vždy.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+  <div class="spot-card">
+    <div class="spot-header">
+      <div class="spot-ico">⛏️</div>
+      <div class="spot-head-text">
+        <div class="spot-name">Špania Dolina — Banská Bystrica</div>
+        <div class="spot-loc">Špania Dolina, okres Banská Bystrica · 740 m n. m.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="spot-body">
+      <p class="spot-desc">Špania Dolina je historická banícka dedina v lesoch nad Banskou Bystricou — jedna z najkrajších a najautentickejších dediniek Slovenska. Kamenné domy, starobylý kostol, čistý horský potok a okolité lúky s výhľadom na Nízke Tatry tvoria dokonalú scénu pre piknik s dušou. Málo turistov, veľa krásy.</p>
+      <div class="how-box">
+        <div class="how-title">🗺️ Ako sa dostať</div>
+        <div class="how-row"><span class="how-label">🚗</span><span><strong>Autom:</strong> z Banskej Bystrice ~13 km, cca 20 min (smer Staré Hory). Z Bratislavy ~215 km, cca 2 h 10 min po D1.</span></div>
+        <div class="how-row"><span class="how-label">🚌</span><span><strong>Autobusom:</strong> z Banskej Bystrice (autobusová stanica) autobus smer Staré Hory — výstup Špania Dolina. Spoje niekoľkokrát denne.</span></div>
+        <div class="how-row"><span class="how-label">🅿️</span><span><strong>Parkovanie:</strong> bezplatné parkovisko pri vstupe do dediny.</span></div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-l">Od B. Bystrice</span><span class="stat-v">13 km / 20 min</span></div>
+        <div class="stat"><span class="stat-l">Vstup</span><span class="stat-v">Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Parkovanie</span><span class="stat-v">✅ Zadarmo</span></div>
+        <div class="stat"><span class="stat-l">Turistika</span><span class="stat-v">✅ V okolí</span></div>
+        <div class="stat"><span class="stat-l">Davov</span><span class="stat-v">Minimum</span></div>
+      </div>
+      <div class="tip"><strong>💡 Tip:</strong> Vyjdi z dediny hore lesnou cestou k starým banským štôlňam (30 min) — história ťažby medi tu ožíva. Miesto je takmer neznáme a práve preto dokonalé.</div>
+      <div class="seasons"><span class="s s-spring">🌱 Jar</span><span class="s s-summer">☀️ Leto</span><span class="s s-autumn">🍂 Jeseň</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sep"><span class="sep-icon">🎒</span></div>
+
+<!-- KAP 6: PRAKTICKÝ SPRIEVODCA -->
+<div class="banner banner-green">
+  <div class="banner-inner">
+    <span class="ch-label">Kapitola 6</span>
+    <h1 class="ch-title">🎒 Praktický sprievodca<br>piknikáša</h1>
+    <p class="ch-intro">Dobrý piknik sa nezačína na lúke. Začína doma — správnym plánovaním, zbaleným košíkom a vedomím, kam ideš.</p>
+  </div>
+</div>
+<div class="content">
+
+  <h3 class="sh">🧺 Ideálny piknikový košík — čo zbaliť</h3>
+  <div class="twocol">
+    <div>
+      <p style="font-weight:700;color:var(--green-dark);margin-bottom:10px;">🥗 Jedlo a pitie:</p>
+      <ul class="cklist">
+        <li>Chlieb, bageta alebo wrap — necestuje zle</li>
+        <li>Tvrdý syr (bryndza, oštiepok, parenica)</li>
+        <li>Klobása alebo šunka — ľahko balíš</li>
+        <li>Cherry paradajky a uhorky — chrumkavé a svieže</li>
+        <li>Hrozno, jahody alebo melón</li>
+        <li>Domáce koláčiky alebo trdelník</li>
+        <li>Voda (min. 1,5 l/osoba), džús, limonáda</li>
+        <li>Termohrnček s kávou alebo čajom</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-weight:700;color:var(--green-dark);margin-bottom:10px;">🎒 Vybavenie:</p>
+      <ul class="cklist">
+        <li>Pikniková deka alebo podložka</li>
+        <li>Chladiaca taška alebo termovak</li>
+        <li>Tanieriky, poháriky, príbor (najlepšie bambusové)</li>
+        <li>Otvárač na fľaše a nôž</li>
+        <li>Obrúsky a vlhčené utierky</li>
+        <li>Vrecia na odpad (nechaj miesto čisté!)</li>
+        <li>Slnečný krém a repelent</li>
+        <li>Lekárnička prvej pomoci</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sh">🗓️ Kedy je najlepšie ísť na piknik?</h3>
+  <table class="dtable">
+    <thead><tr><th>Mesiac</th><th>Počasie</th><th>Davy</th><th>Odporúčanie</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Máj</strong></td><td>☀️ Teplé, svieze</td><td>⭐⭐ Málo</td><td>🏆 Ideálny mesiac — kvety, zeleň, pokoj</td></tr>
+      <tr><td><strong>Jún</strong></td><td>☀️ Teplé</td><td>⭐⭐⭐ Stredne</td><td>✅ Výborný — dlhé dni, teplé večery</td></tr>
+      <tr><td><strong>Júl–Aug</strong></td><td>🌡️ Horúce</td><td>⭐⭐⭐⭐⭐ Veľa</td><td>⚡ Hľadaj tieň a vodné plochy, prídi skoro</td></tr>
+      <tr><td><strong>September</strong></td><td>🍂 Ideálne</td><td>⭐⭐ Málo</td><td>🏆 Jesenné farby, nižšie ceny, pokoj</td></tr>
+      <tr><td><strong>Október</strong></td><td>🍂 Chladnejšie</td><td>⭐ Minimum</td><td>✅ Krásne farby, ale ber teplú vrstvu</td></tr>
+    </tbody>
+  </table>
+
+  <div class="info info-red">
+    <div class="info-ico">⚠️</div>
+    <div class="info-body">
+      <h4>Bezpečnosť na pikniku</h4>
+      <p>V národných parkoch a chránených krajinných oblastiach je táborenie a zakladanie ohňa MIMO vyhradených miest prísne zakázané. Pokuta môže dosiahnuť až 3 000 €. Vždy si over miestne pravidlá na stránkach príslušného národného parku alebo obce.</p>
+    </div>
+  </div>
+
+  <h3 class="sh">📱 Užitočné aplikácie</h3>
+  <div class="rgrid">
+    <div class="ritem"><span class="ri">🗺️</span><div class="rn">Mapy.cz</div><div class="rs">Offline mapy, turistické trasy</div></div>
+    <div class="ritem"><span class="ri">🌤️</span><div class="rn">yr.no / SHMÚ</div><div class="rs">Presná predpoveď počasia</div></div>
+    <div class="ritem"><span class="ri">🌿</span><div class="rn">iNaturalist</div><div class="rs">Rozpoznaj rastliny a zvieratá</div></div>
+    <div class="ritem"><span class="ri">🚗</span><div class="rn">Google Maps</div><div class="rs">Navigácia a parkoviská</div></div>
+    <div class="ritem"><span class="ri">⛰️</span><div class="rn">Wikiloc</div><div class="rs">GPS trasy a výlety</div></div>
+    <div class="ritem"><span class="ri">📞</span><div class="rn">HZS: 18 300</div><div class="rs">Horská záchranná služba</div></div>
+  </div>
+
+  <div class="info info-gold">
+    <div class="info-ico">🌟</div>
+    <div class="info-body">
+      <h4>Zlaté pravidlo každého pikniku</h4>
+      <p>Miesto, na ktorom si piknikoval, nechaj krajšie, než si ho našiel. Odnes všetok odpad, vrátane cudzieho, čo nájdeš. Slovenská príroda je spoločné bohatstvo — a závisí od každého z nás, aké ho odovzdáme ďalej.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- CLOSING -->
+<div class="sep"><span class="sep-icon">🌅</span></div>
+<div class="closing">
+  <span class="closing-ico">🧺</span>
+  <h2 class="closing-ttl">Slovensko čaká<br>na tvoj piknik</h2>
+  <p class="closing-txt">Dvadsať miest. Dvadsať rôznych atmosfér, dvadsať výhľadov, dvadsať dôvodov vyraziť von. Nech si vyberieš tatranské pleso, hrad nad riekou, alebo tichú dedinku v lesoch — piknik na Slovensku je vždy dobrý nápad.</p>
+  <div class="closing-qt">
+    „Najkrajší stôl je rozložená deka na tráve s výhľadom, ktorý ťa nemá cenu opisovať — treba ho vidieť."<br>
+    <span style="font-size:10pt;font-style:normal;opacity:0.65;margin-top:8px;display:block;">— Slovenské príslovie piknikáša</span>
+  </div>
+  <div style="margin-top:44px;color:rgba(255,255,255,0.4);font-size:8pt;letter-spacing:2px;text-transform:uppercase;">Top Miesta na Piknik · Sprievodca zdarma · 2025</div>
+</div>
+
+<!-- PDF BUTTON -->
+<a class="pdf-btn" href="https://github.com/mariyasofystaykova-lab/top-miesta-na-piknik/raw/main/Top_Miesta_na_Piknik.pdf" target="_blank">
+  ⬇ Stiahnuť PDF
+</a>
+
+</body>
+</html>
